@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>裝甲典藏館 — 國際主力戰車機體與材質檔案庫</title>
+    <meta
+      name="description"
+      content="以國際時尚典藏目錄風格打造的中文主力戰車機體資料庫，收錄全球十二國現役主力戰車的造型輪廓、裝甲材質樣本、技術規格與跨國比對系統。"
+    />
+    <meta property="og:title" content="裝甲典藏館 — 國際主力戰車機體與材質檔案庫" />
+    <meta
+      property="og:description"
+      content="以國際時尚典藏目錄風格打造的中文主力戰車機體資料庫，收錄全球十二國現役主力戰車的造型輪廓、裝甲材質樣本、技術規格與跨國比對系統。"
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./css/style.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">跳至主要內容</a>
+
+    <header class="site-header" id="site-header">
+      <div class="header-inner">
+        <a href="#/archive" class="brand-wordmark" data-route="archive">裝甲典藏館</a>
+
+        <nav class="primary-nav" aria-label="主要導覽">
+          <a href="#/archive" class="nav-link is-active" data-route="archive">機體檔案</a>
+          <a href="#/silhouettes" class="nav-link" data-route="silhouettes">造型輪廓</a>
+          <a href="#/materials" class="nav-link" data-route="materials">材質樣本</a>
+          <a href="#/compare" class="nav-link" data-route="compare">規格比對</a>
+        </nav>
+
+        <div class="header-action-zone">
+          <button
+            type="button"
+            class="btn-primary header-cta"
+            id="open-collection-btn"
+            aria-controls="collection-drawer"
+            aria-expanded="false"
+          >
+            我的典藏夾 (<span id="collection-count" class="tabular">0</span>)
+          </button>
+          <button
+            type="button"
+            class="mobile-menu-btn"
+            id="mobile-menu-btn"
+            aria-label="切換選單"
+            aria-expanded="false"
+            aria-controls="mobile-nav-panel"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <line x1="3" y1="7" x2="21" y2="7"></line>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="17" x2="21" y2="17"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <nav class="mobile-nav-panel" id="mobile-nav-panel" aria-label="行動版導覽" hidden>
+        <a href="#/archive" class="mobile-nav-link" data-route="archive">機體檔案</a>
+        <a href="#/silhouettes" class="mobile-nav-link" data-route="silhouettes">造型輪廓</a>
+        <a href="#/materials" class="mobile-nav-link" data-route="materials">材質樣本</a>
+        <a href="#/compare" class="mobile-nav-link" data-route="compare">規格比對</a>
+      </nav>
+    </header>
+
+    <main id="main-content" class="main-container" tabindex="-1">
+      <!-- View 1: Main Battle Tank Archive Catalog -->
+      <section class="spa-view" id="view-archive" data-view="archive" aria-labelledby="archive-hero-title">
+        <div class="hero-grid">
+          <div class="hero-editorial">
+            <p class="editorial-kicker">
+              <span>國際裝甲典藏目錄</span>
+              <span aria-hidden="true">·</span>
+              <span>造型輪廓與材質分類</span>
+              <span aria-hidden="true">·</span>
+              <span>2026 卷冊</span>
+            </p>
+            <h1 id="archive-hero-title" class="hero-title">
+              全球主力戰車<br />機體輪廓與材質檔案庫
+            </h1>
+            <p class="hero-deck">
+              借鏡國際時裝典藏館的編目方法，將十二國現役主力戰車視作當代重工雕塑。從砲塔楔形剪裁、車體幾何比例到複合裝甲的微觀層疊織理，系統化收錄每一座機體的結構美學與防禦工藝。
+            </p>
+            <div class="hero-actions">
+              <button type="button" class="btn-primary" id="scroll-to-catalog-btn">
+                瀏覽機體目錄
+              </button>
+              <a href="#/materials" class="btn-text-link" data-route="materials">
+                查閱裝甲材質樣本
+              </a>
+            </div>
+          </div>
+
+          <figure class="hero-figure">
+            <div class="hero-image-frame">
+              <img
+                src="./images/hero/armor-archive-hero.jpg"
+                alt="現代楔形複合砲塔結構於石灰岩美術館展廳內之光影輪廓研究"
+                referrerpolicy="no-referrer"
+                loading="eager"
+              />
+            </div>
+            <figcaption class="figure-caption">
+              圖版 00 — 現代楔形複合砲塔結構光影研究，展廳正側視角典藏原件
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="archive-index-ribbon" aria-label="典藏收錄統計">
+          <div class="ribbon-stat">
+            <span class="ribbon-label">收錄現役機體</span>
+            <span class="ribbon-value tabular" id="stat-total-tanks">12 款</span>
+          </div>
+          <div class="ribbon-stat">
+            <span class="ribbon-label">跨國軍工坊</span>
+            <span class="ribbon-value tabular" id="stat-total-nations">12 國</span>
+          </div>
+          <div class="ribbon-stat">
+            <span class="ribbon-label">造型輪廓流派</span>
+            <span class="ribbon-value tabular" id="stat-total-silhouettes">6 類</span>
+          </div>
+          <div class="ribbon-stat">
+            <span class="ribbon-label">裝甲材質系統</span>
+            <span class="ribbon-value tabular" id="stat-total-materials">6 種</span>
+          </div>
+        </div>
+
+        <div class="catalog-section" id="catalog-anchor">
+          <div class="section-heading-row">
+            <div>
+              <p class="section-kicker">01. 典藏機體索引</p>
+              <h2 class="section-title">主力戰車機體目錄</h2>
+            </div>
+            <div class="view-mode-switch" role="group" aria-label="檢視模式切換">
+              <button
+                type="button"
+                class="segmented-btn is-active"
+                id="mode-grid-btn"
+                data-display-mode="grid"
+                aria-pressed="true"
+              >
+                圖錄格線
+              </button>
+              <button
+                type="button"
+                class="segmented-btn"
+                id="mode-table-btn"
+                data-display-mode="table"
+                aria-pressed="false"
+              >
+                檔案清單
+              </button>
+            </div>
+          </div>
+
+          <div class="filter-bar" aria-label="機體目錄篩選工具">
+            <div class="filter-search-group">
+              <label for="archive-search" class="sr-only">搜尋機體名稱、國家、造型或材質</label>
+              <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                <circle cx="11" cy="11" r="7"></circle>
+                <line x1="20" y1="20" x2="16.65" y2="16.65"></line>
+              </svg>
+              <input
+                type="search"
+                id="archive-search"
+                class="search-input"
+                placeholder="搜尋機體名稱、國家、軍工坊或裝甲材質..."
+                autocomplete="off"
+              />
+            </div>
+
+            <div class="filter-selects">
+              <div class="select-wrap">
+                <label for="filter-silhouette" class="filter-label">造型輪廓</label>
+                <select id="filter-silhouette" class="filter-select">
+                  <option value="all">全部輪廓</option>
+                </select>
+              </div>
+
+              <div class="select-wrap">
+                <label for="filter-material" class="filter-label">裝甲材質</label>
+                <select id="filter-material" class="filter-select">
+                  <option value="all">全部材質</option>
+                </select>
+              </div>
+
+              <div class="select-wrap">
+                <label for="filter-region" class="filter-label">原產區域</label>
+                <select id="filter-region" class="filter-select">
+                  <option value="all">全部區域</option>
+                  <option value="歐洲">歐洲</option>
+                  <option value="亞洲">亞洲</option>
+                  <option value="美洲">美洲</option>
+                  <option value="中東與歐亞">中東與歐亞</option>
+                </select>
+              </div>
+
+              <div class="select-wrap">
+                <label for="filter-sort" class="filter-label">排序方式</label>
+                <select id="filter-sort" class="filter-select">
+                  <option value="accession">典藏編號</option>
+                  <option value="weight-desc">戰鬥全重（重至輕）</option>
+                  <option value="weight-asc">戰鬥全重（輕至重）</option>
+                  <option value="power-desc">引擎馬力（高至低）</option>
+                  <option value="ratio-desc">功重比（高至低）</option>
+                  <option value="year-desc">服役年份（新至舊）</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="results-meta-row">
+            <p class="results-summary" id="results-summary">
+              顯示全部 12 款典藏機體
+            </p>
+            <div class="results-actions">
+              <button type="button" class="btn-subtle" id="reset-filters-btn" hidden>
+                重設篩選條件
+              </button>
+              <a href="#/compare" class="btn-subtle" id="go-compare-shortcut" data-route="compare">
+                比對清單 (<span id="compare-count-inline" class="tabular">2</span>/3)
+              </a>
+            </div>
+          </div>
+
+          <div id="catalog-grid" class="catalog-grid" aria-live="polite"></div>
+
+          <div id="catalog-table-wrap" class="catalog-table-wrap" hidden aria-live="polite">
+            <table class="archive-table">
+              <thead>
+                <tr>
+                  <th scope="col">編號</th>
+                  <th scope="col">機體型號</th>
+                  <th scope="col">原產國與世代</th>
+                  <th scope="col">造型輪廓</th>
+                  <th scope="col">主裝甲材質</th>
+                  <th scope="col" class="num-col">全重 (t)</th>
+                  <th scope="col" class="num-col">馬力 (hp)</th>
+                  <th scope="col" class="num-col">功重比</th>
+                  <th scope="col" class="action-col">操作</th>
+                </tr>
+              </thead>
+              <tbody id="catalog-table-body"></tbody>
+            </table>
+          </div>
+
+          <div id="catalog-empty" class="empty-state" hidden>
+            <h3 class="empty-title">查無符合條件的典藏機體</h3>
+            <p class="empty-desc">請嘗試放寬關鍵字，或重設造型輪廓與裝甲材質篩選條件。</p>
+            <button type="button" class="btn-primary" id="empty-reset-btn">顯示全部機體</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- View 2: Silhouette Taxonomy -->
+      <section class="spa-view" id="view-silhouettes" data-view="silhouettes" hidden aria-labelledby="silhouettes-title">
+        <div class="subpage-header">
+          <p class="editorial-kicker">
+            <span>02. 造型輪廓分類目錄</span>
+            <span aria-hidden="true">·</span>
+            <span>Silhouette Taxonomy</span>
+          </p>
+          <h1 id="silhouettes-title" class="subpage-title">主力戰車造型輪廓圖譜</h1>
+          <p class="subpage-deck">
+            如同高級訂製服的版型與肩線剪裁，主力戰車的砲塔構型、首上裝甲傾角與車身比例決定了其跳彈幾何、熱訊號輪廓與戰場隱蔽性。以下收錄六大當代戰車造型流派與立面線稿分析。
+          </p>
+        </div>
+
+        <div id="silhouettes-list" class="silhouettes-list"></div>
+      </section>
+
+      <!-- View 3: Material Swatch Library -->
+      <section class="spa-view" id="view-materials" data-view="materials" hidden aria-labelledby="materials-title">
+        <div class="subpage-header">
+          <p class="editorial-kicker">
+            <span>03. 裝甲材質樣本庫</span>
+            <span aria-hidden="true">·</span>
+            <span>Material &amp; Composite Index</span>
+          </p>
+          <h1 id="materials-title" class="subpage-title">複合裝甲與冶金材質樣本</h1>
+          <p class="subpage-deck">
+            從英國喬巴姆的陶瓷橡膠三明治層、美國貧鈾網格矩陣，到日本奈米晶體高硬度均質鋼與俄系化石反應裝甲模組，深入解析各國軍工坊如何以不同物質織理回應動能穿甲彈與成形裝藥威脅。
+          </p>
+        </div>
+
+        <div id="materials-grid" class="materials-grid"></div>
+      </section>
+
+      <!-- View 4: Side-by-Side Comparison Studio -->
+      <section class="spa-view" id="view-compare" data-view="compare" hidden aria-labelledby="compare-title">
+        <div class="subpage-header">
+          <p class="editorial-kicker">
+            <span>04. 跨國機體對照室</span>
+            <span aria-hidden="true">·</span>
+            <span>Comparative Dossier</span>
+          </p>
+          <h1 id="compare-title" class="subpage-title">機體規格與結構比對</h1>
+          <p class="subpage-deck">
+            同時並列最多三款主力戰車，直接對照其砲塔輪廓、複合裝甲材質、戰鬥全重、引擎馬力、功重比與火力配置。
+          </p>
+        </div>
+
+        <div class="compare-selector-bar" id="compare-selector-bar"></div>
+        <div id="compare-stage" class="compare-stage"></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div class="footer-col-main">
+          <p class="footer-brand">裝甲典藏館 · Armor Archive</p>
+          <p class="footer-note">
+            純靜態 HTML5、CSS3 與 Vanilla JavaScript 建構之單頁應用程式。所有典藏攝影圖檔皆源自 Wikimedia Commons 公開授權圖庫或典藏工作室樣本，並收錄於本地資料夾。
+          </p>
+        </div>
+        <div class="footer-links">
+          <a href="#/archive" data-route="archive">機體檔案</a>
+          <a href="#/silhouettes" data-route="silhouettes">造型輪廓</a>
+          <a href="#/materials" data-route="materials">材質樣本</a>
+          <a href="#/compare" data-route="compare">規格比對</a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Accession Detail Dossier Modal -->
+    <div
+      class="modal-backdrop"
+      id="dossier-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="dossier-title"
+      hidden
+    >
+      <div class="modal-sheet">
+        <div class="modal-topbar">
+          <div class="modal-nav-group">
+            <button type="button" class="btn-subtle" id="dossier-prev-btn">上一款機體</button>
+            <span class="modal-counter tabular" id="dossier-counter">01 / 12</span>
+            <button type="button" class="btn-subtle" id="dossier-next-btn">下一款機體</button>
+          </div>
+          <button type="button" class="btn-close" id="dossier-close-btn" aria-label="關閉檔案視窗">
+            關閉
+          </button>
+        </div>
+
+        <div class="modal-body" id="dossier-content"></div>
+      </div>
+    </div>
+
+    <!-- Fullscreen Image Lightbox -->
+    <div
+      class="lightbox-backdrop"
+      id="lightbox-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-label="典藏原圖放大檢視"
+      hidden
+    >
+      <button type="button" class="lightbox-close" id="lightbox-close-btn">關閉預覽</button>
+      <figure class="lightbox-figure">
+        <img id="lightbox-img" src="" alt="" referrerpolicy="no-referrer" />
+        <figcaption id="lightbox-caption" class="lightbox-caption"></figcaption>
+      </figure>
+    </div>
+
+    <!-- Saved Collection Drawer -->
+    <div class="drawer-backdrop" id="collection-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" hidden>
+      <aside class="drawer-panel">
+        <div class="drawer-header">
+          <div>
+            <p class="editorial-kicker">個人典藏清單</p>
+            <h2 id="drawer-title" class="drawer-title">我的典藏夾</h2>
+          </div>
+          <button type="button" class="btn-close" id="close-collection-btn" aria-label="關閉典藏夾">
+            關閉
+          </button>
+        </div>
+
+        <div class="drawer-body" id="collection-list"></div>
+
+        <div class="drawer-footer">
+          <button type="button" class="btn-primary drawer-full-btn" id="compare-saved-btn">
+            帶入規格比對室
+          </button>
+          <div class="drawer-secondary-actions">
+            <button type="button" class="btn-subtle" id="export-csv-btn">匯出 CSV 清單</button>
+            <button type="button" class="btn-subtle" id="clear-saved-btn">清空典藏夾</button>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Quiet Feedback Toast -->
+    <div class="toast-region" id="toast-region" role="status" aria-live="polite" aria-atomic="true"></div>
+
+    <script defer src="./js/data.js"></script>
+    <script defer src="./js/app.js"></script>
+  </body>
+</html>
