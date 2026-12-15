@@ -660,7 +660,9 @@
       '<h2 id="dossier-title" class="dossier-title">' + escapeHtml(tank.name) + '</h2>' +
       '<p class="dossier-en-name">' + escapeHtml(tank.enName) + '</p>' +
       '<div class="dossier-action-row">' +
-      '<button type="button" class="btn-primary" data-toggle-compare="' + escapeHtml(tank.id) + '">' + (isCompared ? '移出規格比對' : '加入規格比對') + '</button>' +
+      '<button type="button" class="btn-primary" data-deploy-battle="' + escapeHtml(tank.id) + '">駕駛此車出擊</button>' +
+      '<button type="button" class="btn-outline" id="dossier-engine-btn">啟動引擎試聽</button>' +
+      '<button type="button" class="btn-outline" data-toggle-compare="' + escapeHtml(tank.id) + '">' + (isCompared ? '移出規格比對' : '加入規格比對') + '</button>' +
       '<button type="button" class="btn-outline' + (isSaved ? ' is-selected' : '') + '" data-toggle-save="' + escapeHtml(tank.id) + '">' + (isSaved ? '已收藏於典藏夾' : '收藏至典藏夾') + '</button>' +
       '</div>' +
       '<dl class="accession-dl">' +
@@ -694,6 +696,7 @@
 
     var zoomTrigger = document.getElementById('dossier-zoom-trigger');
     var zoomBtn = document.getElementById('dossier-lightbox-btn');
+    var engineBtn = document.getElementById('dossier-engine-btn');
     if (zoomTrigger) {
       zoomTrigger.addEventListener('click', function () {
         openLightbox(tank);
@@ -702,6 +705,18 @@
     if (zoomBtn) {
       zoomBtn.addEventListener('click', function () {
         openLightbox(tank);
+      });
+    }
+    if (engineBtn) {
+      engineBtn.addEventListener('click', function () {
+        if (!window.TankAudioEngine) return;
+        engineBtn.disabled = true;
+        engineBtn.textContent = '引擎運轉試聽中...';
+        showToast('啟動 ' + tank.name + ' — ' + window.TankAudioEngine.getEngineLabel(tank));
+        window.TankAudioEngine.playEngineRevPreview(tank, function () {
+          engineBtn.disabled = false;
+          engineBtn.textContent = '啟動引擎試聽';
+        });
       });
     }
 
@@ -719,6 +734,9 @@
     modal.hidden = true;
     state.activeTankId = null;
     document.body.style.overflow = '';
+    if (window.TankAudioEngine) {
+      window.TankAudioEngine.stopEngine();
+    }
     if (window.location.hash.indexOf('#/tank/') === 0) {
       window.history.replaceState(null, '', '#/' + state.route);
     }
@@ -726,6 +744,9 @@
 
   function stepTankDossier(delta) {
     if (!state.activeTankId) return;
+    if (window.TankAudioEngine) {
+      window.TankAudioEngine.stopEngine();
+    }
     var currentIdx = -1;
     for (var i = 0; i < DATA.tanks.length; i++) {
       if (DATA.tanks[i].id === state.activeTankId) {
@@ -904,8 +925,13 @@
      SPA Hash Router
      -------------------------------------------------------------------------- */
   function setActiveRoute(routeName) {
-    var validRoutes = ['archive', 'silhouettes', 'materials', 'compare'];
+    var validRoutes = ['archive', 'silhouettes', 'materials', 'compare', 'battle'];
     if (validRoutes.indexOf(routeName) === -1) routeName = 'archive';
+
+    if (state.route === 'battle' && routeName !== 'battle' && window.ArmorBattleMode) {
+      window.ArmorBattleMode.pauseIfPlaying();
+    }
+
     state.route = routeName;
 
     var views = document.querySelectorAll('.spa-view');
@@ -930,6 +956,9 @@
 
     if (routeName === 'compare') {
       renderCompare();
+    }
+    if (routeName === 'battle' && window.ArmorBattleMode) {
+      window.ArmorBattleMode.init();
     }
     window.scrollTo({ top: 0, behavior: 'auto' });
   }
@@ -1214,6 +1243,18 @@
         return;
       }
 
+      var deployBattleEl = target.closest('[data-deploy-battle]');
+      if (deployBattleEl) {
+        var deployId = deployBattleEl.getAttribute('data-deploy-battle');
+        closeTankDossier();
+        if (window.ArmorBattleMode) {
+          window.ArmorBattleMode.init();
+          window.ArmorBattleMode.selectPlayerTank(deployId);
+        }
+        window.location.hash = '#/battle';
+        return;
+      }
+
       var clearSlotEl = target.closest('[data-clear-compare-slot]');
       if (clearSlotEl) {
         var slotIdx = parseInt(clearSlotEl.getAttribute('data-clear-compare-slot'), 10);
@@ -1480,6 +1521,9 @@
     renderCollectionDrawer();
     bindEvents();
     initInteractiveImageMotion();
+    if (window.ArmorBattleMode) {
+      window.ArmorBattleMode.init();
+    }
     handleHashChange();
   }
 

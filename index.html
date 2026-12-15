@@ -35,6 +35,7 @@
           <a href="#/silhouettes" class="nav-link" data-route="silhouettes">造型輪廓</a>
           <a href="#/materials" class="nav-link" data-route="materials">材質樣本</a>
           <a href="#/compare" class="nav-link" data-route="compare">規格比對</a>
+          <a href="#/battle" class="nav-link" data-route="battle">實彈對戰</a>
         </nav>
 
         <div class="header-action-zone">
@@ -69,6 +70,7 @@
         <a href="#/silhouettes" class="mobile-nav-link" data-route="silhouettes">造型輪廓</a>
         <a href="#/materials" class="mobile-nav-link" data-route="materials">材質樣本</a>
         <a href="#/compare" class="mobile-nav-link" data-route="compare">規格比對</a>
+        <a href="#/battle" class="mobile-nav-link" data-route="battle">實彈對戰</a>
       </nav>
     </header>
 
@@ -312,6 +314,128 @@
         <div class="compare-selector-bar" id="compare-selector-bar"></div>
         <div id="compare-stage" class="compare-stage"></div>
       </section>
+
+      <!-- View 5: 2D Tactical Tank Battle Mode with Live Engine Audio -->
+      <section class="spa-view" id="view-battle" data-view="battle" hidden aria-labelledby="battle-title">
+        <div class="subpage-header battle-header-compact">
+          <p class="editorial-kicker">
+            <span>05. 裝甲實彈演練場</span>
+            <span aria-hidden="true">·</span>
+            <span>Tactical Proving Ground</span>
+          </p>
+          <h1 id="battle-title" class="subpage-title">主力戰車實彈對戰模式</h1>
+          <p class="subpage-deck">
+            直接駕駛資料庫中十二國現役主力戰車進入沙盤演練場。機體血量、行駛速度、裝填節奏與即時合成引擎聲浪（燃氣渦輪／V12 重型柴油引擎）皆依真實規格驅動。
+          </p>
+        </div>
+
+        <div class="battle-hud" aria-label="作戰儀表列">
+          <div class="hud-cell hud-cell-tank">
+            <span class="hud-label">我方出擊機體</span>
+            <strong class="hud-value" id="hud-player-tank">尚未出擊</strong>
+          </div>
+          <div class="hud-cell">
+            <div class="hud-bar-head">
+              <span class="hud-label">裝甲耐久</span>
+              <span class="hud-sub tabular" id="hud-hp-text">-- / --</span>
+            </div>
+            <div class="hud-bar-track"><div class="hud-bar-fill" id="hud-hp-fill" style="width:100%"></div></div>
+          </div>
+          <div class="hud-cell">
+            <div class="hud-bar-head">
+              <span class="hud-label">主砲裝填</span>
+              <span class="hud-sub tabular" id="hud-reload-text">主砲就緒</span>
+            </div>
+            <div class="hud-bar-track"><div class="hud-bar-fill is-accent" id="hud-reload-fill" style="width:100%"></div></div>
+          </div>
+          <div class="hud-cell">
+            <span class="hud-label">波次與戰果</span>
+            <span class="hud-sub tabular" id="hud-wave-text">第 1 / 3 波</span>
+            <span class="hud-sub tabular" id="hud-score-text">0 分</span>
+          </div>
+          <div class="hud-cell">
+            <span class="hud-label">車速與引擎</span>
+            <span class="hud-sub tabular" id="hud-speed-text">0 km/h</span>
+          </div>
+          <div class="hud-controls">
+            <button type="button" class="btn-subtle" id="battle-mute-btn" aria-pressed="false">音效：開啟</button>
+            <button type="button" class="btn-subtle" id="battle-pause-btn" disabled>暫停</button>
+          </div>
+        </div>
+
+        <div class="battle-stage">
+          <canvas id="battle-canvas" class="battle-canvas" aria-label="戰車實彈對戰畫布"></canvas>
+
+          <!-- Hangar / Menu Overlay -->
+          <div class="battle-overlay" id="battle-overlay-menu">
+            <div class="battle-modal-card">
+              <p class="editorial-kicker">實彈演練出擊整備</p>
+              <h2 class="battle-modal-title">選擇出擊戰車與假想敵</h2>
+              <div id="battle-hangar-preview" class="battle-hangar-preview"></div>
+              <div class="battle-setup-grid">
+                <div class="select-wrap">
+                  <label for="battle-player-select" class="filter-label">我方駕駛機體</label>
+                  <select id="battle-player-select" class="filter-select"></select>
+                </div>
+                <div class="select-wrap">
+                  <label for="battle-enemy-select" class="filter-label">敵方主力對手</label>
+                  <select id="battle-enemy-select" class="filter-select"></select>
+                </div>
+                <div class="select-wrap">
+                  <label for="battle-difficulty-select" class="filter-label">演練強度</label>
+                  <select id="battle-difficulty-select" class="filter-select">
+                    <option value="standard">標準演練</option>
+                    <option value="elite">菁英實戰</option>
+                  </select>
+                </div>
+              </div>
+              <div class="battle-modal-actions">
+                <button type="button" class="btn-primary" id="battle-start-btn">開始實彈對戰</button>
+                <button type="button" class="btn-outline" id="battle-rev-engine-btn">啟動引擎試聽</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pause Overlay -->
+          <div class="battle-overlay" id="battle-overlay-pause" hidden>
+            <div class="battle-modal-card is-compact">
+              <p class="editorial-kicker">演練暫停</p>
+              <h2 class="battle-modal-title">戰術暫停中</h2>
+              <p class="battle-modal-note">引擎與火控系統已暫時待機。隨時可恢復戰鬥或返回整備室更換機體。</p>
+              <div class="battle-modal-actions">
+                <button type="button" class="btn-primary" id="battle-resume-btn">繼續作戰</button>
+                <button type="button" class="btn-outline" id="battle-back-menu-btn">更換機體</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Victory / Defeat Overlay -->
+          <div class="battle-overlay" id="battle-overlay-end" hidden>
+            <div class="battle-modal-card">
+              <p class="editorial-kicker">實彈演練結算報告</p>
+              <h2 class="battle-modal-title" id="battle-end-title">演習結束</h2>
+              <p class="battle-modal-note" id="battle-end-summary"></p>
+              <div class="battle-end-stats" id="battle-end-stats"></div>
+              <div class="battle-modal-actions">
+                <button type="button" class="btn-primary" id="battle-replay-btn">再戰一場</button>
+                <button type="button" class="btn-outline" id="battle-change-tank-btn">更換機體</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="battle-controls-legend" aria-label="操作說明">
+          <span><strong>W A S D / 方向鍵</strong> 駕駛履帶前進與轉向</span>
+          <span aria-hidden="true">·</span>
+          <span><strong>移動滑鼠</strong> 旋轉砲塔瞄準</span>
+          <span aria-hidden="true">·</span>
+          <span><strong>左鍵 / 空白鍵</strong> 發射主砲穿甲彈</span>
+          <span aria-hidden="true">·</span>
+          <span><strong>Shift / E</strong> 渦輪增壓加速</span>
+          <span aria-hidden="true">·</span>
+          <span><strong>P</strong> 暫停</span>
+        </div>
+      </section>
     </main>
 
     <footer class="site-footer">
@@ -327,6 +451,7 @@
           <a href="#/silhouettes" data-route="silhouettes">造型輪廓</a>
           <a href="#/materials" data-route="materials">材質樣本</a>
           <a href="#/compare" data-route="compare">規格比對</a>
+          <a href="#/battle" data-route="battle">實彈對戰</a>
         </div>
       </div>
     </footer>
@@ -403,6 +528,8 @@
     <div class="toast-region" id="toast-region" role="status" aria-live="polite" aria-atomic="true"></div>
 
     <script defer src="./js/data.js"></script>
+    <script defer src="./js/audio.js"></script>
+    <script defer src="./js/battle.js"></script>
     <script defer src="./js/app.js"></script>
   </body>
 </html>
